@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasación Inmobiliaria Lima 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            min-height: 600px;
+        }
+
+        .form-section {
+            padding: 40px;
+            background: #f8f9fa;
+        }
+
+        .results-section {
+            padding: 40px;
+            background: white;
+            border-left: 3px solid #e9ecef;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .results-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .result-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .summary-text {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .factors-breakdown {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .factor-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .positive { color: #27ae60; }
+        .negative { color: #e74c3c; }
+        .neutral { color: #6c757d; }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .error {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏢 Tasación Inmobiliaria Lima</h1>
+            <p>Sistema actualizado 2025 - Datos verificados del mercado peruano</p>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <form id="calculatorForm">
+                    <div class="form-group">
+                        <label>🏛️ Distrito</label>
+                        <select id="distrito" class="form-control" required>
+                            <option value="">Seleccione distrito...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>📍 Zona</label>
+                        <select id="zona" class="form-control" required>
+                            <option value="">Primero seleccione distrito</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>🏠 Tipo de Inmueble</label>
+                        <select id="tipo" class="form-control" required>
+                            <option value="">Seleccione tipo...</option>
+                            <option value="departamento">Departamento</option>
+                            <option value="casa">Casa</option>
+                            <option value="terreno">Terreno</option>
+                            <option value="oficina">Oficina</option>
+                            <option value="local">Local Comercial</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>📐 Área Techada (m²)</label>
+                            <input type="number" id="areaTechada" class="form-control" min="1" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>🌿 Área Libre (m²)</label>
+                            <input type="number" id="areaLibre" class="form-control" min="0" step="0.1" value="0">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>🛏️ Dormitorios</label>
+                            <input type="number" id="dormitorios" class="form-control" min="1" max="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label>🚿 Baños</label>
+                            <input type="number" id="banos" class="form-control" min="1" max="10" step="0.5" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>🏢 Piso</label>
+                            <input type="number" id="piso" class="form-control" min="1" max="50" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label>🛗 Ascensor</label>
+                            <select id="ascensor" class="form-control">
+                                <option value="sin">Sin ascensor</option>
+                                <option value="con">Con ascensor</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>📅 Antigüedad (años)</label>
+                            <input type="number" id="antiguedad" class="form-control" min="0" max="100" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>💰 Moneda</label>
+                            <select id="moneda" class="form-control">
+                                <option value="PEN">Soles (S/)</option>
+                                <option value="USD">Dólares (USD)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">🔍 Calcular Tasación</button>
+                </form>
+            </div>
+
+            <div class="results-section">
+                <div id="summaryText" class="summary-text">
+                    Complete el formulario para obtener la tasación
+                </div>
+
+                <div class="results-card">
+                    <h3 style="margin-bottom: 20px; color: #2c3e50;">💎 Valorización Estimada</h3>
+                    <div class="result-item">
+                        <span class="result-label">Valor Mínimo:</span>
+                        <span id="valorMinimo" class="result-value">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Valor Promedio:</span>
+                        <span id="valorPromedio" class="result-value">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Valor Máximo:</span>
+                        <span id="valorMaximo" class="result-value">-</span>
+                    </div>
+                </div>
+
+                <div id="factorsBreakdown" class="factors-breakdown" style="display: none;">
+                    <h4 style="margin-bottom: 15px; color: #856404;">📊 Factores Aplicados</h4>
+                    <div id="factorsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
